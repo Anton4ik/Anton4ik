@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<title>Metanola saindēšanās — ICU ātrā atsauce (A4, 2 puses)</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1a1a1a;
+    --muted: #555;
+    --line: #9a9a9a;
+    --red: #b3261e;
+    --red-bg: #fbe3e1;
+    --yellow-bg: #fdf1d3;
+    --yellow-line: #d9a520;
+    --green-bg: #dff0d8;
+    --green-line: #5b9a46;
+    --blue-bg: #e3edf7;
+    --blue-line: #3f6e9e;
+    --grey-bg: #f1f1f1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #e9e9e9; }
+  body { font-family: "Inter", "DejaVu Sans", Arial, sans-serif; color: var(--ink); font-size: 7.9pt; line-height: 1.3; }
+  .page {
+    width: 210mm; height: 297mm; padding: 8mm 9mm 7mm 9mm; margin: 6mm auto; background: #fff;
+    display: flex; flex-direction: column; gap: 2.2mm; overflow: hidden; position: relative;
+    page-break-after: always; break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media print { html, body { background: #fff; } .page { margin: 0; } }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.2pt solid var(--red); padding-bottom: 1.4mm; }
+  header h1 { font-size: 15.5pt; margin: 0; letter-spacing: 0.2pt; font-weight: 800; }
+  header h1 span { color: var(--red); }
+  header .side { text-align: right; font-size: 7pt; color: var(--muted); line-height: 1.25; }
+  header .side b { color: var(--ink); font-size: 9pt; }
+
+  h2 { font-size: 8.6pt; margin: 0 0 0.8mm 0; text-transform: uppercase; letter-spacing: 0.3pt; font-weight: 800; }
+  h2 small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--muted); font-size: 7pt; }
+  .box { border: 0.8pt solid var(--line); border-radius: 1.6mm; padding: 1.6mm 2.2mm; }
+  .box.red { border-color: var(--red); background: var(--red-bg); }
+  .box.red h2 { color: var(--red); }
+  .box.yellow { border-color: var(--yellow-line); background: var(--yellow-bg); }
+  .box.blue { border-color: var(--blue-line); background: var(--blue-bg); }
+  .box.grey { background: var(--grey-bg); }
+  ul { margin: 0; padding-left: 3.4mm; }
+  li { margin: 0.25mm 0; }
+  p { margin: 0.5mm 0; }
+  .row { display: flex; gap: 2.2mm; }
+  .col { display: flex; flex-direction: column; gap: 2.2mm; }
+  .warn { color: var(--red); font-weight: 700; }
+  .k { font-weight: 700; }
+  .formula { border: 1pt solid var(--ink); text-align: center; font-weight: 800; padding: 1mm; margin: 1mm 0; font-size: 8.6pt; background: #fff; }
+  .src { font-size: 6.3pt; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: 7.6pt; }
+  th, td { border: 0.6pt solid #b5b5b5; padding: 0.6mm 1.2mm; text-align: center; }
+  th { background: #2b2b2b; color: #fff; font-weight: 700; }
+  td:first-child, th:first-child { text-align: left; }
+  tr:nth-child(even) td { background: #f4f4f4; }
+  .hl td { background: #fff7d6 !important; }
+  .priority { background: #2b2b2b; color: #fff; border-radius: 1.6mm; padding: 1.6mm 2.4mm; font-size: 8.2pt; }
+  .priority b { color: #ffd54a; }
+  .fill { display: inline-block; border-bottom: 0.6pt solid var(--ink); min-width: 38mm; }
+  footer { margin-top: auto; font-size: 6.3pt; color: var(--muted); border-top: 0.6pt solid var(--line); padding-top: 1mm; line-height: 1.3; }
+  svg text { font-family: "Inter", "DejaVu Sans", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ======================= 1. PUSE ======================= -->
+<section class="page">
+  <header>
+    <h1>METANOLA SAINDĒŠANĀS · <span>ICU ātrā atsauce</span></h1>
+    <div class="side"><b>1/2 · Atpazīt un izlemt</b><br>Iekšējai lietošanai, neaizstāj klīnisko spriedumu</div>
+  </header>
+
+  <div class="row">
+    <div class="col" style="flex: 1 1 0;">
+      <div class="box">
+        <h2>Kad domāt par metanolu?</h2>
+        <ul>
+          <li><span class="k">Anamnēze:</span> nelegāls vai aizdomīgs alkohols; citi gadījumi apkārtnē (smagi slimi, miruši, akli); masveida saindēšanās. <span class="k">„Kur ir viens, parasti ir daudzi.”</span></li>
+          <li><span class="k">Laiks:</span> simptomi parādās pēc <span class="k">&gt; 12–24 h</span>, vēlāk, ja vienlaikus dzerts etanols. Ja agrāk, metanols ir maz ticams.</li>
+          <li><span class="k">Deva:</span> ~10 mL tīra metanola var izraisīt aklumu, ~30 mL nāvi. Uzsūcas p/o, ieelpojot un caur ādu.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h2>Simptomi</h2>
+        <ul>
+          <li><span class="k">„Smagas, neparastas paģiras”:</span> miegainība, koncentrēšanās grūtības, reibonis. Pats metanols reibumu <u>neizraisa</u> (atšķirībā no etilēnglikola).</li>
+          <li><span class="k">Hiperventilācija</span> (RR &gt; 20–25) pieaug līdz ar acidozi. Ja vēlīni tā izzūd, pacients dekompensējas (slikta prognoze).</li>
+          <li><span class="k">GI:</span> slikta dūša, vemšana, sāpes epigastrijā.</li>
+          <li><span class="k">Redze:</span> neskaidra redze, samazināts redzes asums, līdz aklumam.</li>
+          <li><span class="k">CNS:</span> pakāpeniski pasliktinās apziņa, līdz komai.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box blue" style="flex: 0 0 58mm; display: flex; flex-direction: column;">
+      <h2>Mehānisms</h2>
+      <svg viewBox="0 0 220 172" width="100%" style="display:block;">
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+        </defs>
+        <ellipse cx="140" cy="16" rx="46" ry="13" fill="#b9cfe6" stroke="#3f6e9e" stroke-width="1.2"/>
+        <text x="140" y="20" text-anchor="middle" font-size="11" font-weight="700">metanols</text>
+        <line x1="140" y1="29" x2="140" y2="64" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#a1)"/>
+        <text x="146" y="50" font-size="9" font-style="italic">ADH</text>
+        <rect x="4" y="34" width="82" height="26" rx="3" fill="#f3b6b0" stroke="#b3261e"/>
+        <text x="45" y="45" text-anchor="middle" font-size="9" font-weight="700">fomepizols /</text>
+        <text x="45" y="56" text-anchor="middle" font-size="9" font-weight="700">etanols</text>
+        <line x1="86" y1="47" x2="136" y2="47" stroke="#b3261e" stroke-width="1.6"/>
+        <line x1="136" y1="40" x2="136" y2="54" stroke="#b3261e" stroke-width="2.2"/>
+        <text x="140" y="80" text-anchor="middle" font-size="10.5">formaldehīds</text>
+        <line x1="140" y1="85" x2="140" y2="104" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#a1)"/>
+        <ellipse cx="140" cy="118" rx="58" ry="13" fill="#b9cfe6" stroke="#3f6e9e" stroke-width="1.2"/>
+        <text x="140" y="122" text-anchor="middle" font-size="10.5" font-weight="700">skudrskābe / formāts</text>
+        <line x1="140" y1="131" x2="140" y2="155" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#a1)"/>
+        <rect x="4" y="132" width="82" height="20" rx="3" fill="#cfe8c4" stroke="#5b9a46"/>
+        <text x="45" y="146" text-anchor="middle" font-size="9" font-weight="700">folīnskābe</text>
+        <line x1="86" y1="142" x2="136" y2="142" stroke="#5b9a46" stroke-width="1.6"/>
+        <text x="122" y="138" font-size="11" font-weight="800" fill="#5b9a46">+</text>
+        <text x="140" y="168" text-anchor="middle" font-size="10.5">CO₂ + H₂O</text>
+      </svg>
+      <p style="font-size:7pt; margin-top:1mm;">Pats metanols nav toksisks; toksisks ir <b>formāts</b>: tas izraisa acidozi, redzes un smadzeņu bojājumu. Jo smagāka acidoze, jo toksiskāks formāts.</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Laboratorija</h2>
+    <ul>
+      <li><span class="k">ABG:</span> metabolā acidoze ar <b>↑ anjonu starpību, ko neizskaidro laktāts</b>. Acidozes var nebūt, ja vienlaikus vai nesen (&lt; 6–12 h) dzerts etanols.</li>
+      <li><span class="k">↑ Osmolālā starpība</span> ir tikai tik ilgi, kamēr asinīs ir nemetabolizēts metanols; vēlāk tā var būt normāla. <span class="warn">Osmolalitāti mērīt TIKAI ar sasalšanas punkta metodi, ABG osmolalitāte neder (viltus negatīvs).</span></li>
+      <li><span class="k">Formāts</span> (ja pieejams): ļoti jutīgs un specifisks, paaugstinās jau stundas pirms simptomiem. Metanola izraisītai acidozei formāts <u>vienmēr</u> būs nosakāms.</li>
+    </ul>
+  </div>
+
+  <div class="box" style="padding-bottom: 1mm;">
+    <h2>Diagnostikas algoritms ar ABG <small>(pēc avota Fig. 03)</small></h2>
+    <svg viewBox="0 0 760 402" width="100%" style="display:block;">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+      </defs>
+      <g stroke="#1a1a1a" stroke-width="1.3" fill="none">
+        <!-- start -> ABG -->
+        <line x1="380" y1="38" x2="380" y2="50" marker-end="url(#ar)"/>
+        <!-- ABG -> split -->
+        <line x1="380" y1="76" x2="380" y2="86"/>
+        <line x1="95" y1="86" x2="665" y2="86"/>
+        <line x1="95" y1="86" x2="95" y2="96" marker-end="url(#ar)"/>
+        <line x1="285" y1="86" x2="285" y2="96" marker-end="url(#ar)"/>
+        <line x1="475" y1="86" x2="475" y2="96" marker-end="url(#ar)"/>
+        <line x1="665" y1="86" x2="665" y2="96" marker-end="url(#ar)"/>
+        <!-- A -> observe -->
+        <line x1="95" y1="172" x2="95" y2="190" marker-end="url(#ar)"/>
+        <!-- B, C -> vision -->
+        <line x1="285" y1="172" x2="285" y2="182"/>
+        <line x1="475" y1="172" x2="475" y2="182"/>
+        <line x1="285" y1="182" x2="475" y2="182"/>
+        <line x1="380" y1="182" x2="380" y2="192" marker-end="url(#ar)"/>
+        <!-- vision NO -> fluids -->
+        <line x1="345" y1="226" x2="345" y2="236"/>
+        <line x1="345" y1="236" x2="235" y2="236"/>
+        <line x1="235" y1="236" x2="235" y2="246" marker-end="url(#ar)"/>
+        <!-- vision YES -> red -->
+        <line x1="415" y1="226" x2="415" y2="236"/>
+        <line x1="415" y1="236" x2="560" y2="236"/>
+        <line x1="560" y1="236" x2="560" y2="320" marker-end="url(#ar)"/>
+        <!-- fluids -> hyperventilation? -->
+        <line x1="235" y1="280" x2="235" y2="290" marker-end="url(#ar)"/>
+        <!-- hypervent NO -> yellow -->
+        <line x1="200" y1="318" x2="200" y2="326"/>
+        <line x1="200" y1="326" x2="127" y2="326"/>
+        <line x1="127" y1="326" x2="127" y2="336" marker-end="url(#ar)"/>
+        <!-- hypervent YES -> red -->
+        <line x1="270" y1="318" x2="270" y2="356"/>
+        <line x1="270" y1="356" x2="378" y2="356" marker-end="url(#ar)"/>
+        <!-- D -> red -->
+        <line x1="665" y1="172" x2="665" y2="320" marker-end="url(#ar)"/>
+      </g>
+
+      <!-- Start -->
+      <rect x="250" y="2" width="260" height="36" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+      <text x="380" y="17" text-anchor="middle" font-size="12" font-weight="800">Aizdomas par metanolu</text>
+      <text x="380" y="31" text-anchor="middle" font-size="10">anamnēze un/vai klīnika</text>
+      <!-- ABG -->
+      <rect x="300" y="52" width="160" height="24" fill="#dff0d8" stroke="#5b9a46" stroke-width="1.2"/>
+      <text x="380" y="68" text-anchor="middle" font-size="11" font-weight="700">Arteriālās asins gāzes *</text>
+
+      <!-- Diamonds -->
+      <g font-size="10.5" text-anchor="middle">
+        <polygon points="95,96 185,134 95,172 5,134" fill="#eee" stroke="#777"/>
+        <text x="95" y="131" font-weight="700">Normālas ABG,</text>
+        <text x="95" y="144" font-weight="700">nav simptomu</text>
+
+        <polygon points="285,96 375,134 285,172 195,134" fill="#eee" stroke="#777"/>
+        <text x="285" y="131" font-weight="700">HCO₃⁻ &gt; 15 vai BD &lt; 10</text>
+        <text x="285" y="144">pH parasti &gt; 7,2 **</text>
+
+        <polygon points="475,96 565,134 475,172 385,134" fill="#eee" stroke="#777"/>
+        <text x="475" y="131" font-weight="700">HCO₃⁻ 10–15 vai BD 10–15</text>
+        <text x="475" y="144">pH parasti 7,0–7,2 **</text>
+
+        <polygon points="665,96 755,134 665,172 575,134" fill="#f6d2cf" stroke="#b3261e"/>
+        <text x="665" y="131" font-weight="700">HCO₃⁻ &lt; 10 vai BD &gt; 15</text>
+        <text x="665" y="144">pH parasti &lt; 7,0 **</text>
+      </g>
+
+      <!-- Observe -->
+      <rect x="5" y="192" width="180" height="50" rx="7" fill="#fdf1d3" stroke="#d9a520" stroke-width="1.2"/>
+      <text x="95" y="208" text-anchor="middle" font-size="10.5" font-weight="800">Novērot ≥ 24 h,</text>
+      <text x="95" y="221" text-anchor="middle" font-size="9.5">ja ir aizdomas par metanola</text>
+      <text x="95" y="233" text-anchor="middle" font-size="9.5">dzeršanu. Pārvērtēt ik 1–4 h</text>
+
+      <!-- Vision -->
+      <rect x="295" y="194" width="170" height="32" fill="#dff0d8" stroke="#5b9a46" stroke-width="1.2"/>
+      <text x="380" y="208" text-anchor="middle" font-size="11" font-weight="700">Redzes traucējumi?</text>
+      <text x="380" y="220" text-anchor="middle" font-size="8.5">komā vērtēt kā „nē”</text>
+      <text x="335" y="248" text-anchor="end" font-size="10" font-weight="700">Nē</text>
+      <text x="425" y="248" font-size="10" font-weight="700">Jā</text>
+
+      <!-- Fluids -->
+      <rect x="120" y="248" width="230" height="32" rx="16" fill="#cfe8c4" stroke="#5b9a46" stroke-width="1.2"/>
+      <text x="235" y="262" text-anchor="middle" font-size="10" font-weight="700">NaCl 0,9% 1–2 L + tiamīns + glikoze i/v</text>
+      <text x="235" y="274" text-anchor="middle" font-size="9.5">1 h laikā (bez bikarbonāta)</text>
+
+      <!-- Hypervent -->
+      <rect x="160" y="292" width="150" height="26" fill="#dff0d8" stroke="#5b9a46" stroke-width="1.2"/>
+      <text x="235" y="309" text-anchor="middle" font-size="10.5" font-weight="700">Hiperventilācija saglabājas?</text>
+      <text x="192" y="337" text-anchor="end" font-size="10" font-weight="700">Nē</text>
+      <text x="276" y="340" font-size="10" font-weight="700">Jā</text>
+
+      <!-- Yellow ketoacidosis -->
+      <rect x="5" y="338" width="244" height="62" rx="7" fill="#fdf1d3" stroke="#d9a520" stroke-width="1.2"/>
+      <text x="127" y="352" text-anchor="middle" font-size="10.5" font-weight="800">Visticamāk alkohola vai</text>
+      <text x="127" y="365" text-anchor="middle" font-size="10.5" font-weight="800">diabētiskā ketoacidoze</text>
+      <text x="127" y="379" text-anchor="middle" font-size="9.5">• turpināt atbalstošo terapiju</text>
+      <text x="127" y="392" text-anchor="middle" font-size="9.5">• novērot ≥ 24 h pēc terapijas beigām</text>
+
+      <!-- Red -->
+      <rect x="380" y="322" width="375" height="66" rx="7" fill="#fbe3e1" stroke="#b3261e" stroke-width="1.6"/>
+      <text x="567" y="340" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b3261e">AIZDOMAS PAR METANOLA SAINDĒŠANOS</text>
+      <text x="567" y="358" text-anchor="middle" font-size="10.5" font-weight="700">• fomepizols / etanols + bikarbonāts + folīnskābe</text>
+      <text x="567" y="376" text-anchor="middle" font-size="10.5" font-weight="700">• hemodialīze (HD) · ārstēšana: skatīt 2. pusi</text>
+    </svg>
+    <p class="src" style="margin-top:0.6mm;"><b>*</b> Vienmēr apsvērt citus metabolās acidozes cēloņus (skatīt zemāk). <b>**</b> pH atkarīgs no hiperventilācijas pakāpes, tāpēc vadīties galvenokārt pēc <b>BD / HCO₃⁻</b>. BD: bāzu deficīts.</p>
+  </div>
+
+  <div class="row">
+    <div class="box" style="flex: 1.25 1 0;">
+      <h2>Diferenciāldiagnoze un šķidrumu tests</h2>
+      <ul>
+        <li><span class="k">Etilēnglikols</span> (ārstē tāpat) · <span class="k">sepse</span> (drudzis, leikocīti, CRO) · <span class="k">nieru mazspēja</span> (kreatinīns, diurēze) · <span class="k">DKA / metformīna laktātacidoze</span> (glikoze, glikozūrija, metformīns, laktāts).</li>
+        <li><span class="k">Alkohola ketoacidozi atšķirt ir visgrūtāk.</span> Tests 30–60 min laikā: NaCl 0,9% vai Ringera laktāts 1–2 L + <b>tiamīns 100 mg i/v</b> + glikoze 5% vai 10% 1000 mL (+ insulīns, ja vajag). Ja ketoacidoze, acidoze <b>uzlabojas</b>; ja toksisks alkohols, tā <b>pasliktinās</b>.</li>
+        <li class="warn">Testa laikā bikarbonātu nedot, jo tas maskē acidozi. Tiamīns vienmēr pirms glikozes.</li>
+      </ul>
+    </div>
+    <div class="box red" style="flex: 1 1 0;">
+      <h2>Prognoze: slikta, ja iestājoties</h2>
+      <ul>
+        <li><b>koma</b>;</li>
+        <li><b>smaga acidoze:</b> HCO₃⁻ &lt; 10, BD &gt; 15, pH parasti &lt; 7,0;</li>
+        <li><b>nav hiperventilācijas</b>, lai gan acidoze ir smaga.</li>
+      </ul>
+      <p>Pēc 24–48 h: normāla ventilācija vai hipoventilācija + bezsamaņa + HCO₃⁻ &lt; 10 / BD &gt; 20 nozīmē sliktu prognozi, ja tas ir metanols. <b>Uzmanīgi: tā var būt arī etanola intoksikācija!</b></p>
+      <p><b>Metanola līmenis serumā prognozi nenosaka.</b></p>
+    </div>
+  </div>
+
+  <footer>Avots: MSF EMACC-WG / MSF Norway / Oslo University Hospital. <i>Methanol Poisoning – Protocol</i>, 1. izd. 2019 (apstiprināts DirMed 20.01.2020). Saturs tulkots un saīsināts tikai no šī avota.</footer>
+</section>
+
+<!-- ======================= 2. PUSE ======================= -->
+<section class="page">
+  <header>
+    <h1>METANOLA SAINDĒŠANĀS · <span>ICU ātrā atsauce</span></h1>
+    <div class="side"><b>2/2 · Ārstēšana</b><br>Iekšējai lietošanai, neaizstāj klīnisko spriedumu</div>
+  </header>
+
+  <div class="priority">
+    <b>Secība:</b> ABC, tad <b>UZREIZ antidots + eliminācija (HD)</b>, pirms visa pārējā. Šķidrumi, elektrolīti un hidratācija paralēli.
+    Ja aizdomas ir stipras, konsultēties un ziņot: <b>„Kur ir viens, parasti ir daudzi”</b>, jāatrod avots un jābrīdina sabiedrība.
+  </div>
+
+  <div class="box red">
+    <h2>⚠ ICU: biežākās kļūdas</h2>
+    <div class="row" style="gap: 4mm;">
+      <ul style="flex:1;">
+        <li><b>Intubēts pacients: ventilēt ar RR &gt; 25/min</b>, līdz acidoze koriģēta.</li>
+        <li><b>Osmolalitāti mērīt ar sasalšanas punkta metodi</b>; ABG osmolalitāte neder.</li>
+        <li><b>IHD jāilgst 6–8 h</b>, nevis standarta 4 h.</li>
+      </ul>
+      <ul style="flex:1;">
+        <li><b>Etanolu bieži dod par maz.</b> Ar etanolu kontrolēt glikozi (hipoglikēmija: glikoze 10%).</li>
+        <li><b>Tiamīns vienmēr pirms glikozes</b> (100 mg i/v, tad 50–100 mg/d), lai mazinātu Vernikes encefalopātijas risku.</li>
+        <li><b>Šķidrumu testa laikā bikarbonātu nedot.</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col" style="flex: 1 1 0;">
+      <div class="box">
+        <h2>Nātrija bikarbonāts</h2>
+        <p>Acidoze padara formātu toksiskāku un samazina tā izvadi caur nierēm. Bikarbonātu dot <b>agresīvi un ātri</b>; tas var mazināt arī redzes traucējumus.</p>
+        <ul>
+          <li><b>Uzreiz:</b> HCO₃⁻ &lt; 10 / BD &gt; 15 (pH parasti &lt; 7,0).</li>
+          <li><b>Viegla vai vidēji smaga acidoze</b> (HCO₃⁻ &gt; 10, BD &lt; 15, pH parasti &gt; 7,0–7,2): dot <u>pēc</u> šķidrumu, tiamīna un glikozes testa.</li>
+        </ul>
+        <div class="formula">NaHCO₃ (mmol) = 0,3 × svars (kg) × BD</div>
+        <ul>
+          <li>Mērķis ir <b>pilna BD korekcija</b>. Pirmajās stundās vajag lielas devas, bieži kopā <b>500–800 mmol</b> vai vairāk.</li>
+          <li><b>BD &gt; 20:</b> vismaz <b>500 mmol 0,5–1 h laikā</b>.</li>
+          <li>Šķīdumi: <b>8,4% = 1 mmol/mL</b> (amp. 10/20 mL) · <b>4,2% = 0,5 mmol/mL</b> (amp. 20 mL, flak. 250 mL, vēlamais) · 1,4% (500 mL).</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Fomepizols <small>1. izvēles antidots</small></h2>
+        <p>Spēcīgāks ADH inhibitors nekā etanols. Neizraisa hipoglikēmiju un sedāciju, līmenis nav jāmonitorē. Ievada i/v vai p/o. Formas: 1,5 g/1,5 mL (1 g/mL) vai 100 mg/20 mL (5 mg/mL).</p>
+        <table>
+          <tr><th>Fāze</th><th>Deva</th></tr>
+          <tr><td>Piesātinošā</td><td><b>15 mg/kg</b> i/v infūzijā 30 min</td></tr>
+          <tr><td>Uzturošā, 2.–5. deva</td><td><b>10 mg/kg</b> ik 12 h × 4</td></tr>
+          <tr><td>Pēc 5. devas (no 6.)*</td><td><b>15 mg/kg</b> ik 12 h</td></tr>
+          <tr class="hl"><td>IHD laikā</td><td><b>10 mg/kg ik 4 h</b></td></tr>
+          <tr class="hl"><td>CRRT laikā</td><td><b>10 mg/kg ik 8 h</b></td></tr>
+        </table>
+        <p class="src">* Fomepizols inducē pats savu metabolismu. Ilgstoša terapija atsevišķos gadījumos var atlikt HD vai padarīt to nevajadzīgu.</p>
+      </div>
+
+      <div class="box grey">
+        <h2>Antidota ilgums (fomepizols un etanols)</h2>
+        <ul>
+          <li>Turpināt <b>līdz 12–24 h pēc HD beigām</b>.</li>
+          <li><b>Ja HD nav pieejama:</b> vismaz 5–7 dienas. Pēc 24 h apturēt un novērtēt; ja acidoze atjaunojas, atsākt (etanolu vēl 2 dienas pēc kārtas).</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Folīnskābe vai folskābe</h2>
+        <p>Paātrina formāta pārvēršanu par CO₂ un H₂O. Dot <b>vismaz 24–48 h</b>:</p>
+        <ul>
+          <li><b>50 mg i/v vai p/o</b> (10 tabletes pa 5 mg) <b>ik 6 h</b>; vai</li>
+          <li><b>1 mg/kg</b> (parasti 50 mg) <b>ik 4–6 h</b> i/v glikozē 5%, 30–60 min.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col" style="flex: 1 1 0;">
+      <div class="box">
+        <h2>Etanols <small>2. izvēle, ja nav fomepizola</small></h2>
+        <ul>
+          <li><b>Mērķa līmenis serumā: 100–150 mg/dL.</b> To noturēt ir grūti, it īpaši HD laikā; <span class="warn">devu bieži nepietiek</span>.</li>
+          <li><b>I/v tikai 10% šķīdums.</b> P/o vai NGZ var dot jebkuru šķīdumu ar tādu pašu ātrumu; ≥ 40% atšķaidīt.</li>
+          <li>Ja līmeni nevar noteikt, sekot ABG un anjonu starpībai: ja ADH bloķēts, acidoze mazinās.</li>
+          <li>Ja fomepizola krājumi ir ierobežoti (masveida gadījumi), var pāriet uz etanolu pēc 24 h fomepizola vai pēc IHD beigām (6–8 h).</li>
+        </ul>
+        <table style="margin-top:1mm;">
+          <tr><th>mL/kg</th><th>5%</th><th>10% (i/v)</th><th>20%</th><th>40%</th></tr>
+          <tr><td><b>Piesātinošā deva</b></td><td>15</td><td><b>7,5</b></td><td>4</td><td>2</td></tr>
+          <tr><td>Uzturošā, nedzērājs (/h)</td><td>2</td><td><b>1</b></td><td>0,5</td><td>0,25</td></tr>
+          <tr><td>Uzturošā, regulārs dzērājs (/h)</td><td>4</td><td><b>2</b></td><td>1</td><td>0,5</td></tr>
+          <tr class="hl"><td>HD laikā, nedzērājs (/h)</td><td>4</td><td><b>2</b></td><td>1</td><td>0,5</td></tr>
+          <tr class="hl"><td>HD laikā, regulārs dzērājs (/h)</td><td>6</td><td><b>3</b></td><td>1,5</td><td>0,8</td></tr>
+        </table>
+        <p class="src">Regulāriem dzērājiem un HD laikā ātrumu palielina par 50–100%. Orientieri: alus ~5%, vīns 12–14%, stiprie dzērieni 40–45%.</p>
+      </div>
+
+      <div class="box blue">
+        <h2>Hemodialīze / nieru aizstājterapija</h2>
+        <p><b>Indikācijas</b> (pietiek ar vienu):</p>
+        <ul>
+          <li><b>jauni redzes traucējumi</b> (ar metabolo acidozi vai noteiktu metanolu);</li>
+          <li><b>smaga metabolā acidoze:</b> HCO₃⁻ &lt; 10 vai BD &gt; 15 (pH parasti &lt; 7,0–7,1);</li>
+          <li>iedzerts <b>&gt; 30 mL</b> metanola (vai 1 g/kg);</li>
+          <li>metanols serumā <b>&gt; 16 mmol/L (50 mg/dL)</b>.</li>
+        </ul>
+        <p>Lemjot vienmēr ņemt vērā, ka antidota laikā metanols izvadās <b>ļoti lēni</b>.</p>
+        <table style="margin:1mm 0;">
+          <tr><th>Veids</th><th>Parametri</th><th>Ilgums*</th></tr>
+          <tr><td><b>IHD</b> (1. izvēle)</td><td>Qb 300–400 mL/min<br>Qd 750–1000 mL/min</td><td><b>6–8 h</b></td></tr>
+          <tr><td><b>CRRT</b></td><td>hemodinamiski nestabiliem; īstermiņā lēnāka</td><td><b>16–18 h</b></td></tr>
+          <tr><td>Peritoneālā dial.</td><td>mazāk efektīva, maz datu</td><td>–</td></tr>
+        </table>
+        <p><b>Mērķi:</b> normalizēts skābju–bāzu līdzsvars, izzudusi hiperosmolalitāte, toksiskā alkohola līmenis <b>&lt; 25 mg/dL</b>.</p>
+        <p class="src">* Ilgums, ja nav iespējams noteikt toksiskā alkohola līmeni.</p>
+      </div>
+
+      <div class="box grey">
+        <h2>Vietējie kontakti <small>aizpilda nodaļa</small></h2>
+        <p style="line-height:2.1;">Saindēšanās centrs: <span class="fill"></span><br>
+        HD / nefrologs: <span class="fill"></span><br>
+        Fomepizola krājums (kur, cik): <span class="fill" style="min-width:24mm;"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>Avotā nav:</b> osmolālās un anjonu starpības formulu un sliekšņu, fomepizola devas pēc HD, pediatrijas devu un monitoringa biežuma (ABG, etanola līmenis).
+    <b>Labots pret drukas kļūdām avotā:</b> 4,2% NaHCO₃ = 0,5 mmol/<u>mL</u> (avotā „mmol/L”); glikoze 5% / 10% (avotā „mg/dL”).
+    Folīnskābes devai avotā ir divas shēmas; abas uzrādītas.<br>
+    Avots: MSF EMACC-WG / MSF Norway / Oslo University Hospital. <i>Methanol Poisoning – Protocol</i>, 1. izd. 2019 (apstiprināts DirMed 20.01.2020).
+  </footer>
+</section>
+
+</body>
+</html>
